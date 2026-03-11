@@ -1,0 +1,25 @@
+services:
+  - type: web
+    name: sales-insight-backend
+    env: node
+    region: ohio
+    plan: free # Can be upgraded to starter/standard
+    rootDir: backend
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: PORT
+        value: 8000
+      - key: GEMINI_API_KEY
+        sync: false # Requires manual entry in Render dashboard
+      - key: GROQ_API_KEY
+        sync: false
+      - key: AI_PROVIDER
+        value: gemini
+      - key: RESEND_API_KEY
+        sync: false
+      - key: EMAIL_PROVIDER
+        value: resend
+      - key: ALLOWED_ORIGINS
+        # Update this value in Render dashboard with the actual Vercel URL
+        value: "http://localhost:5173,https://your-vercel-domain.vercel.app"

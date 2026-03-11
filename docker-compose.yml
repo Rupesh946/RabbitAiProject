@@ -1,0 +1,36 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: sales-insight-backend
+    ports:
+      - "8000:8000"
+    # Mount the local .env into the container for easy local configuration
+    env_file:
+      - ./backend/.env
+    environment:
+      - PORT=8000
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # In Docker Compose, the browser connects to the backend running on localhost:8000.
+        # This is baked into the React app at build time.
+        - VITE_API_URL=http://localhost:8000/api/upload
+    container_name: sales-insight-frontend
+    ports:
+      - "5173:80"
+    depends_on:
+      - backend
+    restart: unless-stopped
